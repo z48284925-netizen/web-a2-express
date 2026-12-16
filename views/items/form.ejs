@@ -1,0 +1,39 @@
+<%- include('../partials/header') %>
+<h1><%= title %></h1>
+
+<% if (errorMessage) { %>
+  <div class="alert error"><%= errorMessage %></div>
+<% } %>
+
+<form method="POST" action="<%= action %>" class="item-form">
+  <div class="field">
+    <label for="title">Title</label>
+    <input id="title" name="title" type="text" required minlength="2" maxlength="200" value="<%= item.title || '' %>" />
+    <% if (errors.title) { %><span class="field-error"><%= errors.title %></span><% } %>
+  </div>
+
+  <div class="field">
+    <label for="code">Code (Unique)</label>
+    <input id="code" name="code" type="text" required minlength="2" maxlength="50" value="<%= item.code || '' %>" />
+    <% if (errors.code) { %><span class="field-error"><%= errors.code %></span><% } %>
+  </div>
+
+  <div class="field">
+    <label for="status">Status</label>
+    <select id="status" name="status" required>
+      <option value="active" <%= item.status === 'active' ? 'selected' : '' %>>active</option>
+      <option value="archived" <%= item.status === 'archived' ? 'selected' : '' %>>archived</option>
+    </select>
+    <% if (errors.status) { %><span class="field-error"><%= errors.status %></span><% } %>
+  </div>
+
+  <div class="field">
+    <label for="description">Description</label>
+    <textarea id="description" name="description" maxlength="500"><%= item.description || '' %></textarea>
+    <% if (errors.description) { %><span class="field-error"><%= errors.description %></span><% } %>
+  </div>
+
+  <button type="submit" class="btn"><%= isEdit ? 'Update' : 'Create' %></button>
+  <a href="/items" class="btn-secondary">Cancel</a>
+</form>
+<%- include('../partials/footer') %>

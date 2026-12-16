@@ -1,0 +1,64 @@
+<%- include('../partials/header') %>
+<h1>Items</h1>
+
+<% if (msg) { %>
+  <div class="alert success">Action completed: <%= msg %></div>
+<% } %>
+
+<form method="GET" action="/items" class="filter-form">
+  <label for="q">Search</label>
+  <input id="q" type="text" name="q" value="<%= query.q || '' %>" placeholder="Search..." />
+
+  <label for="status">Status</label>
+  <select id="status" name="status">
+    <option value="">All</option>
+    <option value="active" <%= query.status === 'active' ? 'selected' : '' %>>active</option>
+    <option value="archived" <%= query.status === 'archived' ? 'selected' : '' %>>archived</option>
+  </select>
+
+  <label for="sort">Sort by</label>
+  <select id="sort" name="sort">
+    <option value="createdAt" <%= (query.sort || 'createdAt') === 'createdAt' ? 'selected' : '' %>>Created At</option>
+    <option value="title" <%= query.sort === 'title' ? 'selected' : '' %>>Title</option>
+    <option value="updatedAt" <%= query.sort === 'updatedAt' ? 'selected' : '' %>>Updated At</option>
+  </select>
+
+  <label for="order">Order</label>
+  <select id="order" name="order">
+    <option value="asc" <%= (query.order || 'asc') === 'asc' ? 'selected' : '' %>>ASC</option>
+    <option value="desc" <%= query.order === 'desc' ? 'selected' : '' %>>DESC</option>
+  </select>
+
+  <button type="submit">Apply</button>
+  <a href="/items" class="btn-secondary">Reset</a>
+</form>
+
+<p><a href="/items/new" class="btn">+ Create Item</a></p>
+
+<% if (items.length === 0) { %>
+  <p>No items found.</p>
+<% } else { %>
+  <table class="table">
+    <thead>
+      <tr>
+        <th>Code</th>
+        <th>Title</th>
+        <th>Status</th>
+        <th>Actions</th>
+      </tr>
+    </thead>
+    <tbody>
+      <% items.forEach((item) => { %>
+        <tr>
+          <td><%= item.code %></td>
+          <td><a href="/items/<%= item.id %>"><%= item.title %></a></td>
+          <td><%= item.status %></td>
+          <td>
+            <a href="/items/<%= item.id %>/edit">Edit</a>
+          </td>
+        </tr>
+      <% }) %>
+    </tbody>
+  </table>
+<% } %>
+<%- include('../partials/footer') %>
