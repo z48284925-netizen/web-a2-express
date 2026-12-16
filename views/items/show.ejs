@@ -1,0 +1,21 @@
+<%- include('../partials/header') %>
+<% if (msg) { %>
+  <div class="alert success">Action completed: <%= msg %></div>
+<% } %>
+
+<h1><%= item.title %></h1>
+<p><strong>ID:</strong> <%= item.id %></p>
+<p><strong>Code:</strong> <%= item.code %></p>
+<p><strong>Status:</strong> <%= item.status %></p>
+<p><strong>Description:</strong> <%= item.description || '—' %></p>
+<p><strong>Created At:</strong> <%= item.createdAt %></p>
+<p><strong>Updated At:</strong> <%= item.updatedAt %></p>
+
+<div class="actions">
+  <a href="/items/<%= item.id %>/edit" class="btn">Edit</a>
+  <form method="POST" action="/items/<%= item.id %>/delete" onsubmit="return confirm('Delete this item?');" style="display:inline;">
+    <button type="submit" class="btn-danger">Delete</button>
+  </form>
+  <a href="/items" class="btn-secondary">Back to list</a>
+</div>
+<%- include('../partials/footer') %>

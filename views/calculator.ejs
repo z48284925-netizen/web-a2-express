@@ -1,0 +1,31 @@
+<%- include('partials/header') %>
+<h1>Calculator</h1>
+
+<form method="GET" action="/calculator" class="item-form">
+  <div class="field">
+    <label for="a">Number A</label>
+    <input id="a" type="number" step="any" name="a" required value="<%= query.a ?? '' %>" />
+  </div>
+
+  <div class="field">
+    <label for="op">Operation</label>
+    <select id="op" name="op">
+      <option value="add" <%= query.op === 'add' ? 'selected' : '' %>>Add (+)</option>
+      <option value="sub" <%= query.op === 'sub' ? 'selected' : '' %>>Subtract (-)</option>
+      <option value="mul" <%= query.op === 'mul' ? 'selected' : '' %>>Multiply (*)</option>
+      <option value="div" <%= query.op === 'div' ? 'selected' : '' %>>Divide (/)</option>
+    </select>
+  </div>
+
+  <div class="field">
+    <label for="b">Number B</label>
+    <input id="b" type="number" step="any" name="b" required value="<%= query.b ?? '' %>" />
+  </div>
+
+  <button type="submit" class="btn">Calculate</button>
+</form>
+
+<% if (result !== null && result !== undefined) { %>
+  <div class="alert success">Result: <strong><%= result %></strong></div>
+<% } %>
+<%- include('partials/footer') %>
